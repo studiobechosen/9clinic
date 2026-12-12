@@ -19,7 +19,7 @@ if(pl&&!rm){
 /* reveals */
 var els=[].slice.call(d.querySelectorAll('.rv,.imgrv'));
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.06});
-els.forEach(function(el){var p=el.parentElement,sib=[].filter.call(p.children,function(c){return c.classList.contains('rv')||c.classList.contains('imgrv')});var i=sib.indexOf(el);if(i>0)el.style.setProperty('--rd',Math.min(i,6)*0.1+'s');io.observe(el)});
+els.forEach(function(el){var p=el.parentElement,sib=[].filter.call(p.children,function(c){return c.classList.contains('rv')||c.classList.contains('imgrv')});var i=sib.indexOf(el);var cols=p.classList.contains('sgrid')?(innerWidth>1099?3:innerWidth>767?2:1):(p.classList.contains('fgrid')||p.classList.contains('steps'))?(innerWidth>1099?4:innerWidth>639?2:1):0;if(cols)el.style.setProperty('--rd',((i%cols)*0.12)+'s');else if(i>0)el.style.setProperty('--rd',Math.min(i,6)*0.1+'s');io.observe(el)});
 
 /* smooth scroll */
 var lenis=null;
